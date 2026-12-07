@@ -1,0 +1,24 @@
+name: Copilot Hive checks
+on:
+  push:
+    paths:
+      - 'apps/agents/copilot-hive/lib/**'
+      - 'apps/agents/copilot-hive/test/**'
+      - 'apps/agents/copilot-hive/extension.js'
+      - '.github/workflows/copilot-hive-tests.yml'
+  pull_request:
+    paths:
+      - 'apps/agents/copilot-hive/lib/**'
+      - 'apps/agents/copilot-hive/test/**'
+      - 'apps/agents/copilot-hive/extension.js'
+      - '.github/workflows/copilot-hive-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:\n          node-version: 20
+      - run: node --test apps/agents/copilot-hive/test/*.test.js
